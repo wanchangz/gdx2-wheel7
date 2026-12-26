@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { offset } from '../src/motion.js';
 import { groups } from '../src/catalog.js';
 
@@ -43,6 +44,27 @@ test('The file is self-contained and the component catalogue is complete', () =>
     assert.ok(ids.includes(node.extras.partId));
     assert.ok(Object.keys(node.extras).every(k => ['partId','side','station','angle'].includes(k)));
     assert.ok(offset(node.extras, 0).every(v => v === 0));
+  }
+});
+
+test('Three.js loads the materials and station metadata used by the viewer', async () => {
+  const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(raw).buffer, '');
+  const meshes = [];
+  scene.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    meshes.push(mesh);
+    assert.ok(mesh.material.emissive?.isColor, mesh.name);
+    assert.ok(groups.some(group => group.ids.includes(mesh.userData.partId)), mesh.name);
+    mesh.geometry.computeBoundingBox();
+    assert.ok(!mesh.geometry.boundingBox.isEmpty(), mesh.name);
+    for (const k of [0, .76, 1]) {
+      assert.ok(offset(mesh.userData, k).every(Number.isFinite), mesh.name);
+    }
+  });
+  assert.equal(meshes.length, data.nodes.length);
+  for (let i = 1; i <= 36; i++) {
+    const station = meshes.filter(mesh => mesh.userData.station === i);
+    assert.equal(station.length, i <= 27 ? 4 : 1, 'station ' + i);
   }
 });
 
