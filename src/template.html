@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c27">
+<meta name="description" content="七号轮烘干转塔交互拆解，逐个查看 36 个模盒和两侧的弧形烙铁。">
+<link rel="icon" href="data:,">
+<title>七号轮烘干转塔 · GDX2</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <svg class="mark" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="24" cy="24" r="18" stroke-dasharray="2.05 1.09" stroke-width="7"/>
+    <circle cx="24" cy="24" r="11.5" stroke-width="2"/>
+    <path d="M24 13v7m0 8v7M13 24h7m8 0h7" stroke-width="2.4"/>
+    <circle cx="24" cy="24" r="4" stroke-width="2"/>
+  </svg>
+  <div><div class="eyebrow">GDX2 &nbsp; / &nbsp; WHEEL 07</div><h1>七号轮烘干转塔</h1></div>
+  <span class="status">教学模型<span> · 未经实机标定</span></span>
+  <button id="reset" title="恢复初始视角与分解程度"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>复位</button>
+</header>
+<main>
+<section id="viewer" aria-label="三维拆解图">
+  <div id="stage">
+    <canvas id="model" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放，可点选部件。也可从目录选择。"></canvas>
+    <div class="stageTools">
+      <div class="switch" aria-label="观察方向" role="group">
+        <button data-view="angle" aria-pressed="true">斜视</button><button data-view="front" aria-pressed="false">正视</button><button data-view="side" aria-pressed="false">侧视</button>
+      </div>
+      <button id="labels" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.5"/><path d="m7 15 9-9h6M14 11h8"/></svg>标注</button>
+    </div>
+    <div id="leaders"><svg id="lines" aria-hidden="true"></svg></div>
+    <div id="message" role="status">正在读取转塔模型…</div>
+    <div class="help">拖动旋转 &nbsp; / &nbsp; 滚轮缩放 &nbsp; / &nbsp; 点选部件</div>
+    <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">+</button></div>
+  </div>
+  <div id="explosion">
+    <div class="rangeHead"><label for="gap">分解程度</label><output for="gap" id="value">76%</output></div>
+    <button id="close">合拢</button>
+    <input id="gap" type="range" min="0" max="100" value="76" aria-label="分解程度">
+    <button id="open">展开</button>
+  </div>
+</section>
+<aside>
+  <div class="tabs" role="group" aria-label="查看方式">
+    <button id="groups" aria-pressed="true">部件目录</button>
+    <button id="stations" aria-pressed="false">工位索引</button>
+  </div>
+  <div id="catalog" aria-label="部件"></div>
+  <div id="positions" hidden>
+    <div id="grid" aria-label="工位"></div>
+    <div class="legend"><span>01 进包</span><span>27 出包</span><span>28–36 空位</span></div>
+  </div>
+  <section class="card">
+    <div aria-live="polite">
+      <small id="code"></small>
+      <h2 id="heading"></h2>
+      <p id="detail"></p>
+    </div>
+    <div class="pair" id="actions" hidden>
+      <button id="isolate" aria-pressed="false">单独查看</button>
+      <button id="clear">返回整体</button>
+    </div>
+  </section>
+  <p class="foot">分离距离仅供辨认部件。实际拆装顺序和间隙尚未核实。</p>
+</aside>
+</main>
+<noscript>请启用 JavaScript 查看交互模型。</noscript>
+<!--LICENSE-->
+<script>/*SCRIPT*/</script>
+</body>
+</html>
