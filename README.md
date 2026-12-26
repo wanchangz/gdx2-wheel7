@@ -56,7 +56,7 @@ npm test
 - [model/wheel7.py](model/wheel7.py) 按转塔局部坐标生成模型，Z 轴沿主轴，单位为米。[model/glb.py](model/glb.py) 将网格和部件编号写入 glTF 2.0 二进制文件。
 - [src/motion.js](src/motion.js) 定义拆解位移。[src/viewer.js](src/viewer.js) 管理点选、相机和标注。[src/catalog.js](src/catalog.js) 提供部件说明。
 - [build.mjs](build.mjs) 校验 GLB，并将模型、样式、脚本和第三方许可合并到 `index.html`。可把该文件单独复制到静态站点，或在本机离线打开。
-- [tests/view.test.mjs](tests/view.test.mjs) 读取实际导出的网格。测试覆盖分组、工位、包面层同步、三处几何配合、相邻模盒和 101 档滑杆位置的中截面检查。测试没有覆盖支架等全部部件的三维退出路径。
+- [tests/view.test.mjs](tests/view.test.mjs) 用 Three.js 的 GLTFLoader 加载模型，检查材质、网格边界和工位信息。测试还覆盖分组、包面层同步、三处几何配合、相邻模盒和 101 档滑杆位置的中截面检查。浏览器交互和所有部件的完整三维退出路径仍需单独验证。
 
 ## 对照几何
 
